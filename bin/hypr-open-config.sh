@@ -31,6 +31,9 @@ run_action() {
             # Ejecutar vía bash para no depender del bit de ejecución del archivo.
             open_in_terminal "bash \"$HOME/.local/bin/scripts/sync-dotfiles.sh\""
             ;;
+        "poco-webcam")
+            open_in_terminal "bash \"$HOME/.local/bin/scripts/poco-webcam.sh\""
+            ;;
         *)
             return 1
             ;;
@@ -53,6 +56,7 @@ pick_root() {
     local root name dir
 
     entries+=("ACTION sync-dotfiles :: sync-dotfiles")
+    entries+=("ACTION poco-webcam :: poco-webcam")
 
     for root in "${roots[@]}"; do
         name="${root%%:*}"
