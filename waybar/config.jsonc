@@ -1,0 +1,65 @@
+{
+    "layer": "top",
+    "position": "bottom",
+    "height": 24,
+    "spacing": 2,
+
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["pulseaudio", "image#bluetooth", "image#rquickshare", "image#discord", "image#steam"],
+
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "on-click": "activate",
+        "sort-by-number": true
+    },
+
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%A %d de %B  %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+
+    "pulseaudio": {
+        "format": "vol {volume}%",
+        "format-muted": "vol mute",
+        "on-click": "pavucontrol",
+        "scroll-step": 5
+    },
+
+    "image#bluetooth": {
+        "exec": "~/.local/bin/scripts/barra-apps.sh bluetooth status",
+        "size": 18,
+        "interval": 5,
+        "signal": 8,
+        "on-click": "~/.local/bin/scripts/barra-apps.sh bluetooth open",
+        "on-click-right": "~/.local/bin/scripts/barra-apps.sh bluetooth close"
+    },
+
+    "image#rquickshare": {
+        "exec": "~/.local/bin/scripts/barra-apps.sh rquickshare status",
+        "size": 18,
+        "interval": 5,
+        "signal": 8,
+        "on-click": "~/.local/bin/scripts/barra-apps.sh rquickshare open",
+        "on-click-right": "~/.local/bin/scripts/barra-apps.sh rquickshare close"
+    },
+
+    "image#discord": {
+        "exec": "~/.local/bin/scripts/barra-apps.sh discord status",
+        "size": 18,
+        "interval": 5,
+        "signal": 8,
+        "on-click": "~/.local/bin/scripts/barra-apps.sh discord open",
+        "on-click-right": "~/.local/bin/scripts/barra-apps.sh discord close"
+    },
+
+    "image#steam": {
+        "exec": "~/.local/bin/scripts/barra-apps.sh steam status",
+        "size": 18,
+        "interval": 5,
+        "signal": 8,
+        "on-click": "~/.local/bin/scripts/barra-apps.sh steam open",
+        "on-click-right": "~/.local/bin/scripts/barra-apps.sh steam close"
+    }
+}

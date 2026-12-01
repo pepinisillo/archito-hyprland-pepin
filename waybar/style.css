@@ -1,0 +1,70 @@
+/* Colores tomados de hypr/appearance.conf */
+@define-color accent   #bb66ff;
+@define-color accent2  #8833ff;
+@define-color inactive #4a3a5a;
+@define-color fg       #ede4f5;
+@define-color bg       rgba(20, 14, 28, 0.70);
+
+* {
+    font-family: "Noto Sans Mono", "Noto Sans Symbols", sans-serif;
+    font-size: 13px;
+    border: none;
+    min-height: 0;
+}
+
+window#waybar {
+    background: @bg;
+    color: @fg;
+    border: none;
+    border-radius: 0;
+}
+
+tooltip {
+    background: rgba(20, 14, 28, 0.95);
+    border: none;
+    border-radius: 0;
+}
+tooltip label { color: @fg; }
+
+#workspaces { margin-left: 0; }
+#workspaces button {
+    color: @fg;
+    background: transparent;
+    padding: 0 8px;
+    margin: 0;
+    border-radius: 0;
+    transition: all 0.2s ease;
+}
+#workspaces button:hover {
+    background: @inactive;
+    box-shadow: none;
+}
+#workspaces button.active {
+    background: rgba(136, 51, 255, 0.35);
+    color: @fg;
+}
+#workspaces button.urgent { background: #c026d3; }
+
+#clock {
+    color: @fg;
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+#pulseaudio {
+    padding: 0 8px;
+    margin: 0;
+    background: transparent;
+}
+#pulseaudio.muted { color: #8a7a9a; }
+
+menu {
+    background: rgba(20, 14, 28, 0.95);
+    color: @fg;
+    border: none;
+    border-radius: 0;
+}
+menu menuitem:hover { background: @accent2; }
+
+#image { padding: 0 5px; }
+#image.steam { margin-right: 2px; }

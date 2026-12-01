@@ -1,0 +1,9 @@
+[Desktop Entry]
+Categories=Development;
+Exec=/home/pepin/.local/bin/scripts/barra-apps.sh rquickshare open
+Icon=rquickshare
+Name=RQuickShare
+Terminal=false
+Type=Application
+X-Desktop-File-Install-Version=0.28
+StartupWMClass=rquickshare
