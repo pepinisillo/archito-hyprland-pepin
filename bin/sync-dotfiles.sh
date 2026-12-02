@@ -32,6 +32,8 @@ sync_dir "$HOME/.config/hypr" "$DOTFILES/hypr"
 sync_dir "$HOME/.local/bin/scripts" "$DOTFILES/bin"
 mkdir -p "$DOTFILES/waybar"
 sync_dir "$HOME/.config/waybar" "$DOTFILES/waybar"
+mkdir -p "$DOTFILES/mako"
+sync_dir "$HOME/.config/mako" "$DOTFILES/mako"
 
 # Solo el .desktop de rquickshare (fix WebKit/NVIDIA en Wayland), no toda la carpeta
 mkdir -p "$DOTFILES/applications"

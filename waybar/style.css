@@ -51,7 +51,7 @@ tooltip label { color: @fg; }
     padding: 0 10px;
 }
 
-#pulseaudio {
+#pulseaudio, #mpris, #custom-updates, #privacy {
     padding: 0 8px;
     margin: 0;
     background: transparent;
@@ -64,7 +64,32 @@ menu {
     border: none;
     border-radius: 0;
 }
+menu { padding: 4px 0; }
+menu menuitem { padding: 5px 14px; min-width: 150px; }
 menu menuitem:hover { background: @accent2; }
+menu separator { background: rgba(237, 228, 245, 0.12); min-height: 1px; margin: 4px 0; }
 
 #image { padding: 0 5px; }
-#image.steam { margin-right: 2px; }
+#custom-apagar {
+    font-family: "lucide";
+    font-size: 15px;
+    color: @fg;
+    margin-right: 2px;
+    padding: 0 8px 0 10px;
+}
+#custom-apagar:hover { color: @accent; }
+#barra-stats-icono { padding: 0 8px; }
+#barra-stats {
+    background: rgba(20, 14, 28, 0.95);
+}
+#barra-stats-lista {
+    color: @fg;
+    font-family: "Noto Sans Mono", monospace;
+    font-size: 13px;
+    padding: 8px 12px;
+}
+
+#custom-updates { color: @accent; }
+#mpris { color: @fg; }
+#mpris.paused { color: #8a7a9a; }
+#privacy-item { color: @accent; }

@@ -1,0 +1,3 @@
+# Modo No molestar (lo activa el botón de waybar)
+[mode=do-not-disturb]
+invisible=1
