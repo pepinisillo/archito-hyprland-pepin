@@ -8,7 +8,7 @@
     "modules-center": ["clock"],
     "modules-right": [
         "privacy",
-        "cffi/sistema", "custom/updates", "pulseaudio",
+        "hyprland/language", "cffi/sistema", "custom/updates", "cffi/bateria", "cffi/volumen",
         "image#portapapeles", "image#ocr", "image#dnd",
         "image#bluetooth", "image#rquickshare", "image#discord", "image#steam",
         "custom/apagar"
@@ -79,7 +79,7 @@
     },
 
     "custom/apagar": {
-        "format": "\ue144",
+        "format": "\ue140",
         "tooltip": false,
         "menu": "on-click",
         "menu-file": "~/.config/waybar/menu-apagar.xml",
@@ -90,6 +90,12 @@
         }
     },
 
+    "hyprland/language": {
+        "format": "{short}",
+        "tooltip": false,
+        "on-click": "hyprctl switchxkblayout all next"
+    },
+
     "cffi/sistema": {
         "module_path": "/home/pepin/.config/waybar/plugins/barra-stats.so",
         "icon": "~/.config/waybar/icons/sistema.png",
@@ -97,12 +103,26 @@
         "size": "16"
     },
 
-    "pulseaudio": {
-        "format": "vol {volume}%",
-        "format-muted": "vol mute",
-        "on-click": "pavucontrol",
-        "scroll-step": 5
+    "cffi/bateria": {
+        "module_path": "/home/pepin/.config/waybar/plugins/barra-stats.so",
+        "script": "~/.local/bin/scripts/barra-bateria.sh",
+        "margin": "4",
+        "interval": "10",
+        "size": "20"
     },
+
+    "cffi/volumen": {
+        "module_path": "/home/pepin/.config/waybar/plugins/barra-stats.so",
+        "script": "~/.local/bin/scripts/barra-volumen.sh",
+        "margin": "4",
+        "interval": "1",
+        "size": "16",
+        "on-click": "pavucontrol",
+        "on-click-right": "~/.local/bin/scripts/barra-volumen.sh mute",
+        "on-scroll-up": "~/.local/bin/scripts/barra-volumen.sh subir",
+        "on-scroll-down": "~/.local/bin/scripts/barra-volumen.sh bajar"
+    },
+
 
     "image#bluetooth": {
         "exec": "~/.local/bin/scripts/barra-apps.sh bluetooth status",

@@ -51,7 +51,7 @@ tooltip label { color: @fg; }
     padding: 0 10px;
 }
 
-#pulseaudio, #mpris, #custom-updates, #privacy {
+#language, #pulseaudio, #mpris, #custom-updates, #privacy {
     padding: 0 8px;
     margin: 0;
     background: transparent;
@@ -90,6 +90,7 @@ menu separator { background: rgba(237, 228, 245, 0.12); min-height: 1px; margin:
 }
 
 #custom-updates { color: @accent; }
+#language { color: @fg; }
 #mpris { color: @fg; }
 #mpris.paused { color: #8a7a9a; }
 #privacy-item { color: @accent; }
