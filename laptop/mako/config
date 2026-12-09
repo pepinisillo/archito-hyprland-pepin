@@ -1,3 +1,23 @@
+# Notificaciones estilo kitty: fondo transparente, borde fino morado (como las ventanas)
+font=monospace 10
+background-color=#000000cc
+text-color=#ede4f5
+border-color=#bb66ffee
+progress-color=over #8833ff
+border-size=1
+border-radius=0
+anchor=top-right
+
+# Se quitan solas a los 4.5 s, aunque la app pida otra cosa
+default-timeout=4500
+ignore-timeout=1
+
+[urgency=low]
+border-color=#4a3a5aaa
+
+[urgency=critical]
+border-color=#ff5577
+
 # Modo No molestar (lo activa el botón de waybar)
 [mode=do-not-disturb]
 invisible=1
