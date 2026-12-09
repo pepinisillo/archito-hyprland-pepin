@@ -1,0 +1,9 @@
+preload = /home/pepin/Pictures/Wallpapers/mercy-atlantic-overwatch-4k-wallpaper-uhdpaper.com-234@0@h.jpg
+
+wallpaper {
+    monitor =
+    path = /home/pepin/Pictures/Wallpapers/mercy-atlantic-overwatch-4k-wallpaper-uhdpaper.com-234@0@h.jpg
+    fit_mode = cover
+}
+
+splash = false

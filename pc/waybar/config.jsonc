@@ -1,0 +1,142 @@
+{
+    "layer": "top",
+    "position": "bottom",
+    "height": 24,
+    "spacing": 2,
+
+    "modules-left": ["hyprland/workspaces", "mpris"],
+    "modules-center": ["clock"],
+    "modules-right": [
+        "privacy",
+        "cffi/sistema", "custom/updates", "pulseaudio",
+        "image#portapapeles", "image#ocr", "image#dnd",
+        "image#bluetooth", "image#rquickshare", "image#discord", "image#steam",
+        "custom/apagar"
+    ],
+
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "on-click": "activate",
+        "sort-by-number": true
+    },
+
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%A %d de %B  %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+
+    "mpris": {
+        "player": "spotify",
+        "format": "{status_icon} {artist} · {title}",
+        "status-icons": { "playing": "▶", "paused": "⏸" },
+        "max-length": 50,
+        "on-click": "playerctl -p spotify play-pause",
+        "on-scroll-up": "playerctl -p spotify next",
+        "on-scroll-down": "playerctl -p spotify previous",
+        "tooltip-format": "{title} — {artist}\n{album}"
+    },
+
+    "privacy": {
+        "icon-size": 14,
+        "icon-spacing": 4,
+        "modules": [
+            { "type": "screenshare", "tooltip": true },
+            { "type": "audio-in", "tooltip": true }
+        ]
+    },
+
+    "custom/updates": {
+        "exec": "~/.local/bin/scripts/barra-extra.sh updates",
+        "return-type": "json",
+        "interval": 1800,
+        "signal": 9,
+        "on-click": "~/.local/bin/scripts/barra-extra.sh update-run"
+    },
+
+    "image#portapapeles": {
+        "exec": "echo $HOME/.config/waybar/icons/portapapeles.png",
+        "interval": 86400,
+        "size": 16,
+        "tooltip": false,
+        "on-click": "~/.local/bin/scripts/cliphist-rofi-toggle.sh"
+    },
+
+    "image#ocr": {
+        "exec": "echo $HOME/.config/waybar/icons/ocr.png",
+        "interval": 86400,
+        "size": 16,
+        "tooltip": false,
+        "on-click": "~/ocr-screenshot/ocr.sh"
+    },
+
+    "image#dnd": {
+        "exec": "~/.local/bin/scripts/barra-extra.sh dnd status",
+        "size": 16,
+        "interval": 10,
+        "signal": 8,
+        "on-click": "~/.local/bin/scripts/barra-extra.sh dnd toggle"
+    },
+
+    "custom/apagar": {
+        "format": "\ue144",
+        "tooltip": false,
+        "menu": "on-click",
+        "menu-file": "~/.config/waybar/menu-apagar.xml",
+        "menu-actions": {
+            "salir": "hyprctl dispatch exit",
+            "reiniciar": "systemctl reboot",
+            "apagar": "systemctl poweroff"
+        }
+    },
+
+    "cffi/sistema": {
+        "module_path": "/home/pepin/.config/waybar/plugins/barra-stats.so",
+        "icon": "~/.config/waybar/icons/sistema.png",
+        "script": "~/.local/bin/scripts/barra-stats.py",
+        "size": "16"
+    },
+
+    "pulseaudio": {
+        "format": "vol {volume}%",
+        "format-muted": "vol mute",
+        "on-click": "pavucontrol",
+        "scroll-step": 5
+    },
+
+    "image#bluetooth": {
+        "exec": "~/.local/bin/scripts/barra-apps.sh bluetooth status",
+        "size": 18,
+        "interval": 5,
+        "signal": 8,
+        "on-click": "~/.local/bin/scripts/barra-apps.sh bluetooth open",
+        "on-click-right": "~/.local/bin/scripts/barra-apps.sh bluetooth close"
+    },
+
+    "image#rquickshare": {
+        "exec": "~/.local/bin/scripts/barra-apps.sh rquickshare status",
+        "size": 18,
+        "interval": 5,
+        "signal": 8,
+        "on-click": "~/.local/bin/scripts/barra-apps.sh rquickshare open",
+        "on-click-right": "~/.local/bin/scripts/barra-apps.sh rquickshare close"
+    },
+
+    "image#discord": {
+        "exec": "~/.local/bin/scripts/barra-apps.sh discord status",
+        "size": 18,
+        "interval": 5,
+        "signal": 8,
+        "on-click": "~/.local/bin/scripts/barra-apps.sh discord open",
+        "on-click-right": "~/.local/bin/scripts/barra-apps.sh discord close"
+    },
+
+    "image#steam": {
+        "exec": "~/.local/bin/scripts/barra-apps.sh steam status",
+        "size": 18,
+        "interval": 5,
+        "signal": 8,
+        "on-click": "~/.local/bin/scripts/barra-apps.sh steam open",
+        "on-click-right": "~/.local/bin/scripts/barra-apps.sh steam close"
+    }
+}
