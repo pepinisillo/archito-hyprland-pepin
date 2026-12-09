@@ -8,7 +8,7 @@
     "modules-center": ["clock"],
     "modules-right": [
         "privacy",
-        "hyprland/language", "cffi/sistema", "custom/updates", "cffi/bateria", "cffi/volumen",
+        "hyprland/language", "cffi/sistema", "custom/updates", "cffi/wifi", "cffi/bateria", "cffi/volumen",
         "image#portapapeles", "image#ocr", "image#dnd",
         "image#bluetooth", "image#rquickshare", "image#discord", "image#steam",
         "custom/apagar"
@@ -101,6 +101,16 @@
         "icon": "~/.config/waybar/icons/sistema.png",
         "script": "~/.local/bin/scripts/barra-stats.py",
         "size": "16"
+    },
+
+    "cffi/wifi": {
+        "module_path": "/home/pepin/.config/waybar/plugins/barra-stats.so",
+        "script": "~/.local/bin/scripts/barra-wifi.sh",
+        "margin": "4",
+        "interval": "5",
+        "size": "16",
+        "on-click": "~/.local/bin/scripts/barra-wifi.sh menu",
+        "on-click-right": "kcmshell6 kcm_networkmanagement"
     },
 
     "cffi/bateria": {
