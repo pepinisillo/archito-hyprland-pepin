@@ -75,7 +75,7 @@ fi
 # Commit solo de la carpeta de esta máquina
 git add -A -- "$MAQUINA"
 if ! git diff --cached --quiet -- "$MAQUINA"; then
-  git commit -m "sync $MAQUINA $(date '+%Y-%m-%d %H:%M:%S')" -- "$MAQUINA"
+  git commit -m "sync $MAQUINA $(date '+%Y-%m-%d %H:%M:%S')"
 fi
 
 # Push también si quedó un commit pendiente de antes
