@@ -59,6 +59,12 @@ sync_dir "$HOME/.config/waybar" "$DEST/waybar"
 sync_dir "$HOME/.config/mako" "$DEST/mako"
 sync_dir "$HOME/.config/rofi" "$DEST/rofi"
 
+# Temas (el tema seraph usa arte con derechos: no se sube)
+if [[ -d "$HOME/.config/temas" ]]; then
+  mkdir -p "$DEST/temas"
+  rsync -a --delete --delete-excluded --exclude='seraph/' --exclude='__pycache__/' "$HOME/.config/temas/" "$DEST/temas/"
+fi
+
 # Solo el .desktop de rquickshare, no toda la carpeta
 RQUICKSHARE="$HOME/.local/share/applications/rquickshare.desktop"
 if [[ -f "$RQUICKSHARE" ]]; then

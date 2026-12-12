@@ -1,0 +1,11 @@
+# Colores del tema para scripts (formato KEY=valor)
+NOMBRE=Morado
+FG=#ede4f5
+ACENTO=#bb66ff
+ACENTO2=#8833ff
+TENUE=#b8a8c8
+APAGADO=#6e5f80
+ALTO=#c026d3
+DORADO=#bb66ff
+VERDE=#bb66ff
+ENCENDIDO=#bb66ff

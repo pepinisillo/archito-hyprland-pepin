@@ -1,0 +1,7 @@
+# Apps del tema (lo lee apps.sh): lo que había antes de los temas
+GTK_TEMA=Adwaita
+ESQUEMA=default
+CURSOR=default
+CURSOR_TAM=24
+# esquema de color que tenía Dolphin
+KDE_ESQUEMA=BreezeClassic

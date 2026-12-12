@@ -1,0 +1,13 @@
+/* Tema Morado — colores de waybar */
+@define-color accent    #bb66ff;
+@define-color accent2   #8833ff;
+@define-color destacado #bb66ff;
+@define-color inactive  #4a3a5a;
+@define-color fg        #ede4f5;
+@define-color bg        rgba(20, 14, 28, 0.70);
+@define-color menubg    rgba(20, 14, 28, 0.95);
+@define-color tenue     #b8a8c8;
+@define-color apagado   #8a7a9a;
+@define-color alto      #c026d3;
+@define-color sep       rgba(237, 228, 245, 0.12);
+@define-color ws_activo rgba(136, 51, 255, 0.35);

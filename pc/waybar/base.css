@@ -1,0 +1,98 @@
+
+* {
+    font-family: "Noto Sans Mono", "Noto Sans Symbols", sans-serif;
+    font-size: 13px;
+    border: none;
+    min-height: 0;
+}
+
+window#waybar {
+    background: @bg;
+    color: @fg;
+    border: none;
+    border-radius: 0;
+}
+
+tooltip {
+    background: @menubg;
+    border: none;
+    border-radius: 0;
+}
+tooltip label { color: @fg; }
+
+#workspaces { margin-left: 0; }
+#workspaces button {
+    color: @fg;
+    background: transparent;
+    padding: 0 8px;
+    margin: 0;
+    border-radius: 0;
+    transition: all 0.2s ease;
+}
+#workspaces button:hover {
+    background: @inactive;
+    box-shadow: none;
+}
+#workspaces button.active {
+    background: @ws_activo;
+    color: @fg;
+}
+#workspaces button.urgent { background: @alto; }
+
+#clock {
+    color: @fg;
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+#pulseaudio, #mpris, #custom-updates, #privacy, #language {
+    padding: 0 8px;
+    margin: 0;
+    background: transparent;
+}
+#pulseaudio.muted { color: @apagado; }
+
+menu {
+    background: @menubg;
+    color: @fg;
+    border: none;
+    border-radius: 0;
+}
+menu { padding: 4px 0; }
+menu menuitem { padding: 5px 14px; min-width: 150px; }
+menu menuitem:hover { background: @accent2; }
+menu separator { background: @sep; min-height: 1px; margin: 4px 0; }
+
+#image { padding: 0 5px; }
+#custom-apagar {
+    font-family: "lucide";
+    font-size: 15px;
+    color: @fg;
+    margin-right: 2px;
+    padding: 0 8px 0 10px;
+}
+#custom-apagar:hover { color: @accent; }
+#barra-stats-icono { padding: 0 8px; }
+#barra-stats {
+    background: @menubg;
+}
+#barra-stats-lista {
+    color: @fg;
+    font-family: "Noto Sans Mono", monospace;
+    font-size: 13px;
+    padding: 8px 12px;
+}
+
+#custom-updates { color: @destacado; }
+#mpris { color: @fg; }
+#mpris.paused { color: @apagado; }
+#privacy-item { color: @destacado; }
+#language { color: @tenue; }
+
+#custom-tema {
+    font-family: "lucide";
+    font-size: 14px;
+    color: @fg;
+    padding: 0 8px;
+}
+#custom-tema:hover { color: @destacado; }

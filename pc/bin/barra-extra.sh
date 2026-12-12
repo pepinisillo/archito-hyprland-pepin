@@ -38,6 +38,6 @@ case "$1" in
     case "$opcion" in
       Apagar)          systemctl poweroff ;;
       Reiniciar)       systemctl reboot ;;
-      "Cerrar sesión") hyprctl dispatch exit ;;
+      "Cerrar sesión") hyprctl dispatch 'hl.dsp.exit()' ;;
     esac ;;
 esac

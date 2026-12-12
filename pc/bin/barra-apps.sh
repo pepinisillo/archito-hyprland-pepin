@@ -3,7 +3,7 @@
 #   barra-apps.sh <app> status → icono + tooltip (lo lee waybar)
 #   barra-apps.sh <app> open   → activa/abre (o muestra la ventana si ya corre)
 #   barra-apps.sh <app> close  → desactiva/cierra por completo
-# Apps: rquickshare, bluetooth, discord, steam
+# Apps: rquickshare, bluetooth, discord, steam, spotify
 ICONS="$HOME/.config/waybar/icons"
 SOCK="$XDG_RUNTIME_DIR/rquickshare-bus"
 APP="${1:?falta app}"; ACTION="${2:-status}"
@@ -30,10 +30,11 @@ is_on() {
     bluetooth)   bluetoothctl show 2>/dev/null | grep -q 'Powered: yes' ;;
     discord)     pgrep -x Discord >/dev/null ;;
     steam)       pgrep -x steam >/dev/null ;;
+    spotify)     pgrep -x spotify >/dev/null ;;
   esac
 }
 
-name() { case "$APP" in rquickshare) echo RQuickShare;; bluetooth) echo Bluetooth;; discord) echo Discord;; steam) echo Steam;; esac; }
+name() { case "$APP" in rquickshare) echo RQuickShare;; bluetooth) echo Bluetooth;; discord) echo Discord;; steam) echo Steam;; spotify) echo Spotify;; esac; }
 
 case "$ACTION" in
   status)
@@ -46,6 +47,7 @@ case "$ACTION" in
       bluetooth)   bluetoothctl power on >/dev/null; bg blueman-manager ;;
       discord)     bg discord ;;
       steam)       bg steam ;;
+      spotify)     bg spotify ;;
     esac
     sleep 1; refresh ;;
   close)
@@ -55,6 +57,7 @@ case "$ACTION" in
       bluetooth)   pkill -f '^/usr/bin/python[0-9.]* /usr/bin/blueman-manager'; bluetoothctl power off >/dev/null ;;
       discord)     pkill -x Discord; wait_gone Discord ;;
       steam)       steam -shutdown >/dev/null 2>&1; wait_gone steam ;;
+      spotify)     pkill -x spotify; wait_gone spotify ;;
     esac
     refresh ;;
 esac

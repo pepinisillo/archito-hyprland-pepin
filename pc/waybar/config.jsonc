@@ -4,27 +4,17 @@
     "height": 24,
     "spacing": 2,
 
-    "modules-left": ["hyprland/workspaces", "mpris"],
-    "modules-center": ["clock"],
+    // Izquierda y centro (espacios, reloj…) los define el tema activo
+    "include": ["~/.config/temas/actual/waybar.jsonc"],
     "modules-right": [
         "privacy",
-        "cffi/sistema", "custom/updates", "pulseaudio",
+        "cffi/sistema", "custom/updates", "hyprland/language", "pulseaudio",
         "image#portapapeles", "image#ocr", "image#dnd",
         "image#bluetooth", "image#rquickshare", "image#discord", "image#steam",
-        "custom/apagar"
+        "custom/tema", "custom/apagar"
     ],
 
-    "hyprland/workspaces": {
-        "format": "{id}",
-        "on-click": "activate",
-        "sort-by-number": true
-    },
 
-    "clock": {
-        "format": "{:%H:%M}",
-        "format-alt": "{:%A %d de %B  %H:%M}",
-        "tooltip-format": "<tt>{calendar}</tt>"
-    },
 
     "mpris": {
         "player": "spotify",
@@ -78,13 +68,24 @@
         "on-click": "~/.local/bin/scripts/barra-extra.sh dnd toggle"
     },
 
+    "custom/tema": {
+        "format": "\ue1dd",
+        "tooltip": false,
+        "menu": "on-click",
+        "menu-file": "~/.config/waybar/menu-temas.xml",
+        "menu-actions": {
+            "morado": "~/.config/temas/tema.sh morado",
+            "seraph": "~/.config/temas/tema.sh seraph"
+        }
+    },
+
     "custom/apagar": {
         "format": "\ue144",
         "tooltip": false,
         "menu": "on-click",
         "menu-file": "~/.config/waybar/menu-apagar.xml",
         "menu-actions": {
-            "salir": "hyprctl dispatch exit",
+            "salir": "hyprctl dispatch 'hl.dsp.exit()'",
             "reiniciar": "systemctl reboot",
             "apagar": "systemctl poweroff"
         }
@@ -97,10 +98,20 @@
         "size": "16"
     },
 
+    "hyprland/language": {
+        "format": "{}",
+        "format-en": "us",
+        "format-es": "es",
+        "on-click": "hyprctl switchxkblayout all next",
+        "tooltip": false
+    },
+
     "pulseaudio": {
         "format": "vol {volume}%",
         "format-muted": "vol mute",
         "on-click": "pavucontrol",
+        "on-click-right": "~/.local/bin/scripts/audio-salida.sh",
+        "tooltip-format": "{desc}\nclic der. para cambiar de salida",
         "scroll-step": 5
     },
 

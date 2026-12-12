@@ -1,0 +1,15 @@
+// Tema Morado — parte izquierda y centro de la barra
+{
+    "modules-left": ["hyprland/workspaces", "mpris"],
+    "modules-center": ["clock"],
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "on-click": "activate",
+        "sort-by-number": true
+    },
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%A %d de %B  %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    }
+}

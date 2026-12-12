@@ -90,6 +90,7 @@ window {
 mainbox {
     padding: 0;
     border:  0;
+    children: [ inputbar, listview, message ];
 }
 message {
     padding:      1px ;

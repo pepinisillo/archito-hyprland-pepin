@@ -15,8 +15,11 @@ import time
 ICONO = os.path.expanduser("~/.config/waybar/icons/sistema.png")
 ESTADO = f"{os.environ.get('XDG_RUNTIME_DIR', '/tmp')}/barra-stats.json"
 TEMP_CPU = "/sys/devices/pci0000:00/0000:00:18.3/hwmon"  # k10temp (AMD)
-ALTO = "#c026d3"
-TENUE = "#b8a8c8"
+# Colores del tema activo
+_COL = dict(l.strip().split("=", 1) for l in open(os.path.expanduser("~/.config/temas/actual/colores"))
+            if "=" in l and not l.lstrip().startswith("#"))
+ALTO = _COL.get("ALTO", "#c026d3")
+TENUE = _COL.get("TENUE", "#b8a8c8")
 
 
 def leer(path):
