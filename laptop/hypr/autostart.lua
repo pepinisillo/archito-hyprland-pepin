@@ -22,6 +22,9 @@ hl.on("hyprland.start", function()
 
     -- Barra superior con bandeja del sistema
     hl.exec_cmd("waybar")
+
+    -- Escritorio remoto (VNC) — config en ~/.config/wayvnc/config
+    hl.exec_cmd("wayvnc")
 end)
 
 hl.on("hyprland.shutdown", function()
