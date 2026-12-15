@@ -4,6 +4,8 @@
 #   barra-apps.sh <app> open   → activa/abre (o muestra la ventana si ya corre)
 #   barra-apps.sh <app> close  → desactiva/cierra por completo
 # Apps: rquickshare, bluetooth, discord, steam
+# Waybar no trae ~/.local/bin en el PATH (ahí está el AppImage de rquickshare)
+export PATH="$PATH:$HOME/.local/bin"
 ICONS="$HOME/.config/waybar/icons"
 SOCK="$XDG_RUNTIME_DIR/rquickshare-bus"
 APP="${1:?falta app}"; ACTION="${2:-status}"
